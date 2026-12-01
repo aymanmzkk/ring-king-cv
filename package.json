@@ -8,6 +8,7 @@
     "postinstall": "node scripts/copy-mediapipe-wasm.mjs",
     "dev": "vite",
     "build": "tsc -b && vite build",
+    "build:pages": "tsc -b && vite build --base=/ring-king-cv/",
     "preview": "vite preview",
     "typecheck": "tsc -b",
     "test": "vitest run",

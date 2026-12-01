@@ -4,6 +4,11 @@ A browser 3D boxing game where your **webcam is the controller**. MediaPipe Pose
 you throw real jabs, crosses, hooks and uppercuts, and you slip, bob-and-weave, block and clinch with your
 body. Rigged 3D fighters mirror your motion in a lit championship arena or a sunlit training gym.
 
+### ▶ [Play it online — aymanmzkk.github.io/ring-king-cv](https://aymanmzkk.github.io/ring-king-cv/)
+
+Desktop Chrome or Edge recommended. Allow camera access when asked, or pick **Keyboard** in the menus to
+play without a webcam. Everything runs locally in your browser; no video leaves your computer.
+
 ![Over-the-shoulder fight view: lead hook landing, a "Bread & Butter" 1-2-3 combo popup and the broadcast HUD](docs/screenshots/05-fight.jpg)
 
 Stack: React 19 + TypeScript + Vite · Three.js via `@react-three/fiber`, `drei`, `@react-three/postprocessing`
@@ -25,7 +30,9 @@ copian tus movimientos en una arena con público o en un gimnasio de ladrillo.
 - **Cómo funciona:** la inferencia de MediaPipe corre en un Web Worker, y un reconocedor de gestos propio
   analiza velocidad de muñecas, extensión del codo e inclinación de la cabeza en coordenadas 3D del cuerpo.
   También se juega con teclado o mando.
-- **Ejecutar:** `npm install` y `npm run dev`, y abrir http://127.0.0.1:5180. Tests: `npm test` (22 tests).
+- **Jugar online:** https://aymanmzkk.github.io/ring-king-cv/ (Chrome o Edge de escritorio; permite la
+  cámara o elige *Keyboard* para jugar con teclado). Todo se procesa en tu navegador: el vídeo no sale de tu ordenador.
+- **Ejecutar en local:** `npm install` y `npm run dev`, y abrir http://127.0.0.1:5180. Tests: `npm test` (22 tests).
 - **Estado:** todos los modos se han probado con teclado y con el "boxeador simulado" del Pose Lab.
   **Aún no se ha probado con una webcam y una persona real**: puede que haya que ajustar la sensibilidad
   de los movimientos (Ajustes → *Move sensitivity*).
@@ -63,7 +70,11 @@ npm install          # also copies the MediaPipe WASM runtime into public/mediap
 npm run dev          # http://127.0.0.1:5180
 npm test             # 22 gesture-recognition tests (synthetic skeletons)
 npm run build        # type-check + production build
+npm run build:pages  # same, with the /ring-king-cv/ base path used by GitHub Pages
 ```
+
+Every push to `main` runs `.github/workflows/pages.yml` (install, tests, build) and deploys the result to
+GitHub Pages.
 
 The pose models (`pose_landmarker_full.task` / `_lite.task`) are already in `public/models`; `npm run fetch-model`
 downloads them again if needed. Everything runs offline after install.
