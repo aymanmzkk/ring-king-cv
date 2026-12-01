@@ -1,0 +1,64 @@
+@import 'tailwindcss';
+
+@theme {
+  --font-display: 'Bebas Neue', Impact, 'Arial Narrow', sans-serif;
+  --font-cond: 'Barlow Condensed', 'Arial Narrow', sans-serif;
+  --font-sans: 'Barlow', system-ui, sans-serif;
+  --color-gold: #f6c544;
+  --color-gold-deep: #c9971c;
+  --color-blood: #e8323c;
+  --color-corner-red: #d8262f;
+  --color-corner-blue: #2f6fe0;
+  --color-ink: #07080c;
+  --color-panel: #10131b;
+  --color-steel: #8a94a8;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+  background: #07080c;
+  color: #f3f4f7;
+  overflow: hidden;
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  user-select: none;
+}
+
+canvas {
+  display: block;
+}
+
+.text-stroke {
+  -webkit-text-stroke: 2px rgba(0, 0, 0, 0.65);
+  paint-order: stroke fill;
+}
+
+.broadcast-bar {
+  background: linear-gradient(180deg, rgba(20, 23, 32, 0.96), rgba(8, 9, 14, 0.96));
+  box-shadow:
+    0 0 0 1px rgba(255, 255, 255, 0.07) inset,
+    0 10px 30px rgba(0, 0, 0, 0.45);
+}
+
+.gold-text {
+  background: linear-gradient(180deg, #fff3c4 0%, #f6c544 45%, #b8860b 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.scanlines::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.03) 0 1px, transparent 1px 3px);
+}
+
+@keyframes pulse-ring {
+  0% { transform: scale(0.95); opacity: 0.9; }
+  100% { transform: scale(1.35); opacity: 0; }
+}
